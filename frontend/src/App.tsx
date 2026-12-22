@@ -562,10 +562,12 @@ function SettingsPage({
 
 function TaskEditor({
   task,
+  theme,
   onClose,
   onSave,
 }: {
   task: Task | null;
+  theme: "light" | "dark";
   onClose: () => void;
   onSave: (draft: TaskDraft) => void;
 }) {
@@ -595,7 +597,7 @@ function TaskEditor({
   }
 
   return (
-    <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="app-shell modal-backdrop" data-theme={theme} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="task-dialog" role="dialog" aria-modal="true" aria-labelledby="task-dialog-title">
         <div className="dialog-heading"><div><span className="dialog-icon"><ListTodo size={18} /></span><div><h2 id="task-dialog-title">{task ? "Edit task" : "Create a task"}</h2><p>{task ? "Make changes to your task." : "Give your next step a place to land."}</p></div></div><button className="icon-button" type="button" aria-label="Close dialog" onClick={onClose}><X size={18} /></button></div>
         <form className="task-form" onSubmit={submit}>
@@ -652,7 +654,7 @@ function ProductivityApp() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppFrame>
-      {editingTask !== undefined && <TaskEditor key={editingTask?.id ?? "new-task"} task={editingTask} onClose={() => setEditingTask(undefined)} onSave={saveTask} />}
+      {editingTask !== undefined && <TaskEditor key={editingTask?.id ?? "new-task"} task={editingTask} theme={theme} onClose={() => setEditingTask(undefined)} onSave={saveTask} />}
       <span className="sr-only" aria-live="polite">{tasks.length} tasks saved locally</span>
     </>
   );
