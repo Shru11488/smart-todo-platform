@@ -1,0 +1,17 @@
+{
+  "name": "smart-todo-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @smart-todo/frontend",
+    "build": "npm run build --workspace @smart-todo/frontend",
+    "typecheck": "npm run typecheck --workspace @smart-todo/frontend"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
